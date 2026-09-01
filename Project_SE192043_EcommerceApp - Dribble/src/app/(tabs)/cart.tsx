@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
-import { FlatList, Pressable, Text, View } from 'react-native';
+import { Alert, FlatList, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Header } from '@/components/Header';
+import { useAuth } from '@/contexts/AuthContext';
 import { useCart } from '@/contexts/CartContext';
 import { cartStyles as styles } from '@/styles/cart';
 import { THEME } from '@/styles/theme';
@@ -11,8 +12,24 @@ import type { CartItem } from '@/types';
 
 export default function CartScreen() {
   const { items, totalItems, totalPrice, updateQuantity, removeItem, clearCart } = useCart();
+  const { user } = useAuth();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+
+  const handleCheckout = () => {
+    if (!user) {
+      Alert.alert(
+        'Sign In Required',
+        'Please sign in to your account before checking out.',
+        [
+          { text: 'Cancel', style: 'cancel' },
+          { text: 'Sign In', onPress: () => router.push('/(tabs)/profile') },
+        ],
+      );
+      return;
+    }
+    router.push('/checkout');
+  };
 
   if (items.length === 0) {
     return (
@@ -64,7 +81,7 @@ export default function CartScreen() {
         <Text style={styles.shippingNote}>
           *Shipping charges, taxes and discount codes are calculated at checkout.
         </Text>
-        <Pressable style={styles.checkoutBtn} onPress={() => router.push('/checkout')}>
+        <Pressable style={styles.checkoutBtn} onPress={handleCheckout}>
           <Ionicons name="bag-outline" size={20} color={THEME.colors.white} />
           <Text style={styles.checkoutBtnText}>PROCEED TO CHECKOUT</Text>
         </Pressable>

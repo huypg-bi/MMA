@@ -82,15 +82,27 @@ export const homeStyles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  categoryCircleActive: {
+    backgroundColor: THEME.colors.primary,
+  },
   categoryLabel: {
     fontSize: 11,
     color: THEME.colors.textPrimary,
     fontWeight: THEME.fontWeight.medium,
   },
+  categoryLabelActive: {
+    color: THEME.colors.primary,
+    fontWeight: THEME.fontWeight.bold,
+  },
 
   loadingContainer: {
     marginTop: 32,
     alignItems: 'center',
+  },
+  emptyText: {
+    paddingHorizontal: 16,
+    fontSize: THEME.fontSize.sm,
+    color: THEME.colors.textMuted,
   },
   productsGrid: {
     flexDirection: 'row',

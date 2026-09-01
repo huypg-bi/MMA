@@ -1,0 +1,122 @@
+[
+  {
+    "_id": "1",
+    "foodName": "Tacos made with a carnitas filling",
+    "foodDescription": "which are cooked in water with onions, garlic, and bay leaves for several hours until tender and soft, then sliced and sautéed in a small amount of oil.",
+    "imageUrl": "https://danosseasoning.com/wp-content/uploads/2022/03/Beef-Tacos-1024x767.jpg",
+    "rating": 4,
+    "isVegetarian": false,
+    "calories": 990,
+    "nation": "Mexico"
+  },
+  {
+    "_id": "2",
+    "foodName": "Churros",
+    "foodDescription": "The first sweet entry in this Mexican food guide is something you've probably heard of before. Churros originated in Spain but are now incredibly popular in Mexico. The locals will (of course) tell you that theirs are the better version, served with cinnamon sugar and a dip of either chocolate, cajata (Mexican caramel sauce) or condensed milk.",
+    "imageUrl": "https://www.wheregoesrose.com/wp-content/uploads/2021/06/Churreria-puebla.jpg",
+    "rating": 3,
+    "isVegetarian": true,
+    "calories": 788,
+    "nation": "Mexico"
+  },
+  {
+    "_id": "3",
+    "foodName": "Papas con Valentina (spicy chips)",
+    "foodDescription": "The final entry is this Mexico food guide might be the simplest yet most addictive. These potato chips (or crisps as us Brits would call them) are named papas which means potato. You'll find them in every Mexican city and I couldn't be happier because I love them drizzled with spicy Valentina sauce.",
+    "imageUrl": "https://www.wheregoesrose.com/wp-content/uploads/2019/12/ACS_2857-2-930x1024.jpg",
+    "rating": 4,
+    "calories": 872,
+    "isVegetarian": true,
+    "nation": "Mexico"
+  },
+  {
+    "_id": "4",
+    "foodName": "Spinach and Goat Cheese Quiche",
+    "foodDescription": "With an all-butter crust, a whole pound of sautéed spinach, and an entire log of crumbled goat cheese, this savory egg custard tart is an absolutely divine addition to any brunch spread.",
+    "imageUrl": "https://www.foodandwine.com/thmb/Ct_9DwdIyag9vwN7Aq0Thrikp2M=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/Spinach-and-goat-cheese-quiche-FT-RECIPE0424-31f60644bf2a4c60aabd8aca4c2cca38.jpg",
+    "rating": 5,
+    "calories": 1281,
+    "isVegetarian": true,
+    "nation": "France"
+  },
+  {
+    "_id": "5",
+    "foodName": "Chanterelle Omelets with Fines Herbes Sauce",
+    "foodDescription": "The creamy chanterelle filling matches beautifully with an herb sauce made from pureed parsley, chives, chervil, and tarragon.",
+    "imageUrl": "https://www.foodandwine.com/thmb/RfL9Hj3HDmTdXu2JekOqyHzeGSE=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/200707-r-xl-chanterelle-omelets-with-fines-herbes-sauce-6cda508c6a9c432980f412c48ab7546b.jpg",
+    "rating": 4,
+    "calories": 978,
+    "isVegetarian": false,
+    "nation": "France"
+  },
+  {
+    "_id": "6",
+    "foodName": "Kebab and Kofta",
+    "foodDescription": "Flame-grilled chunks of lamb (kebab) and spiced minced meat made into a sausage and grilled on a skewer (kofta) are a favorite Egyptian food meal. It is typically eaten with a simple chopped tomato and cucumber salad and a disc of flatbread.",
+    "imageUrl": "https://thishealthytable.com/wp-content/uploads/2024/03/turkish-chicken-shish-kebabs.jpg",
+    "rating": 4,
+    "calories": 1474,
+    "isVegetarian": false,
+    "nation": "Egypt"
+  },
+  {
+    "_id": "7",
+    "foodName": "Ful Medames",
+    "foodDescription": "The most popular street food snack in Egypt, Ful is a paste of mashed broad (fava) beans flavored with garlic and olive oil. It is labeled out of large copper pots, often into pockets of pitta bread and typically sold as an inexpensive takeaway sandwich.",
+    "imageUrl": "https://cinnamonsnail.com/wp-content/uploads/2025/05/ful_medames-02.jpg",
+    "rating": 4,
+    "calories": 1068,
+    "isVegetarian": true,
+    "nation": "Egypt"
+  },
+  {
+    "_id": "8",
+    "foodName": "Vietnamese Crab Noodle Soup - Bun Rieu",
+    "foodDescription": "The dish uses only real crab meat in her “Rieu” so that you can fully taste the crab flavor in the soup..",
+    "imageUrl": "https://ang-cooks.com/images/bun-rieu.jpeg",
+    "rating": 5,
+    "calories": 1384,
+    "isVegetarian": false,
+    "nation": "Vietnam"
+  },
+  {
+    "_id": "9",
+    "foodName": "Bo La Lot",
+    "foodDescription": "Bo la lot is a popular Southern Vietnamese dish featuring minced beef wrapped in betel leaves and then grilled. The meat is seasoned with garlic, shallots, lemongrass, and fish sauce, which provides a savory and aromatic base. The slightly peppery betel leaves add a unique herbal note to the dish.",
+    "imageUrl": "https://ang-cooks.com/images/bo-la-lot.jpeg",
+    "rating": 5,
+    "calories": 1183,
+    "isVegetarian": false,
+    "nation": "Vietnam"
+  },
+  {
+    "_id": "10",
+    "foodName": "Vietnamese Honeycomb Cake - Banh Bo Nuong",
+    "foodDescription": "I used Viva Naturals 100% Organic Extra-Virgin Cold-Pressed coconut oil to grease my pan - it worked perfectly and the cake slide right out!.",
+    "imageUrl": "https://ang-cooks.com/images/banh-bo-nuong.jpeg",
+    "rating": 4,
+    "calories": 993,
+    "isVegetarian": true,
+    "nation": "Vietnam"
+  },
+  {
+    "_id": "11",
+    "foodName": "Chili Lime Fried Corn",
+    "foodDescription": "This Chili Lime Fried Corn is a true winner! It’s incredibly easy to make and perfect for a backyard BBQ or a cozy dinner at home. The sweet, juicy corn pairs beautifully with the sautéed red onions and bell peppers, all enhanced by the bold flavors of Dan-O’s Chili Lime. Serve this side dish, and you’ll be the winner for dinner!",
+    "imageUrl": "https://danosseasoning.com/wp-content/uploads/2025/04/Vegetables_0325-Chili-Lime-Fried-Corn-recipe-image-1024x801.jpg",
+    "rating": 4,
+    "calories": 1293,
+    "isVegetarian": false,
+    "nation": "Mexico"
+  },
+  {
+    "_id": "12",
+    "foodName": "Banh Mi",
+    "foodDescription": "Banh mi combines French influence with local flavors. At its most basic, it's a sandwich made with a French baguette with a crispy exterior and soft interior.",
+    "imageUrl": "http://huongnghiepaau.com/wp-content/uploads/2019/08/banh-mi-kep-thit-nuong-thom-phuc.jpg",
+    "rating": 4,
+    "calories": 963,
+    "isVegetarian": false,
+    "nation": "Vietnam"
+  }
+]

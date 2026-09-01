@@ -16,16 +16,16 @@ type IoniconsName = ComponentProps<typeof Ionicons>['name'];
 interface CategoryItem {
   id: string;
   label: string;
-  query: string;
+  query: string | null;
   icon: IoniconsName;
 }
 
 const CATEGORIES: CategoryItem[] = [
+  { id: 'all', label: 'All', query: null, icon: 'grid-outline' },
   { id: 'women', label: 'Women', query: "women's clothing", icon: 'woman-outline' },
   { id: 'men', label: 'Men', query: "men's clothing", icon: 'man-outline' },
-  { id: 'teens', label: 'Teens', query: 'electronics', icon: 'phone-portrait-outline' },
-  { id: 'kids', label: 'Kids', query: 'jewelery', icon: 'happy-outline' },
-  { id: 'bags', label: 'Bags', query: "women's clothing", icon: 'bag-handle-outline' },
+  { id: 'jewelry', label: 'Jewelry', query: 'jewelery', icon: 'diamond-outline' },
+  { id: 'technology', label: 'Technology', query: 'electronics', icon: 'phone-portrait-outline' },
 ];
 
 export default function HomeScreen() {
@@ -35,18 +35,26 @@ export default function HomeScreen() {
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<CategoryItem>(CATEGORIES[0]);
 
   useEffect(() => {
-    api
-      .getProducts()
-      .then((prods) => setProducts(prods.slice(0, 8)))
+    setIsLoading(true);
+    const category = selectedCategory.query;
+    const request = category ? api.getProductsByCategory(category) : api.getProducts();
+
+    request
+      .then((prods) => setProducts(prods))
       .catch((e: any) => setError(e.message))
       .finally(() => setIsLoading(false));
-  }, []);
+  }, [selectedCategory]);
 
   const handleRetry = useCallback(() => {
     setError(null);
     setIsLoading(true);
+  }, []);
+
+  const handleCategoryPress = useCallback((cat: CategoryItem) => {
+    setSelectedCategory(cat);
   }, []);
 
   if (error) {
@@ -90,30 +98,36 @@ export default function HomeScreen() {
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={styles.categoriesRow}
           >
-            {CATEGORIES.map((cat) => (
-              <Pressable
-                key={cat.id}
-                style={styles.categoryItem}
-                onPress={() =>
-                  router.push({
-                    pathname: '/(tabs)/categories',
-                    params: { category: cat.query },
-                  })
-                }
-              >
-                <View style={styles.categoryCircle}>
-                  <Ionicons name={cat.icon} size={28} color={THEME.colors.textSecondary} />
-                </View>
-                <Text style={styles.categoryLabel}>{cat.label}</Text>
-              </Pressable>
-            ))}
+            {CATEGORIES.map((cat) => {
+              const isActive = selectedCategory?.id === cat.id;
+              return (
+                <Pressable
+                  key={cat.id}
+                  style={styles.categoryItem}
+                  onPress={() => handleCategoryPress(cat)}
+                >
+                  <View style={[styles.categoryCircle, isActive && styles.categoryCircleActive]}>
+                    <Ionicons
+                      name={cat.icon}
+                      size={28}
+                      color={isActive ? THEME.colors.white : THEME.colors.textSecondary}
+                    />
+                  </View>
+                  <Text style={[styles.categoryLabel, isActive && styles.categoryLabelActive]}>
+                    {cat.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
           </ScrollView>
         </View>
 
         {/* Curated For You */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Curated For You</Text>
+            <Text style={styles.sectionTitle}>
+              {selectedCategory.query ? selectedCategory.label : 'Curated For You'}
+            </Text>
             <Pressable onPress={() => router.push('/(tabs)/categories')}>
               <Text style={styles.seeAll}>See All</Text>
             </Pressable>
@@ -122,6 +136,8 @@ export default function HomeScreen() {
             <View style={styles.loadingContainer}>
               <ActivityIndicator size="large" color={THEME.colors.primary} />
             </View>
+          ) : products.length === 0 ? (
+            <Text style={styles.emptyText}>No products found in this category.</Text>
           ) : (
             <ScrollView
               horizontal

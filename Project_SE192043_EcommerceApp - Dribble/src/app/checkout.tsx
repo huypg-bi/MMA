@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { type ComponentProps, useState } from 'react';
+import { type ComponentProps, useEffect, useState } from 'react';
 import {
+  Alert,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -12,6 +13,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAuth } from '@/contexts/AuthContext';
 import { useCart } from '@/contexts/CartContext';
 import { checkoutStyles as styles, fieldStyles } from '@/styles/checkout';
 import { THEME } from '@/styles/theme';
@@ -39,6 +41,14 @@ export default function CheckoutScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { items, totalPrice, clearCart } = useCart();
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (!user) {
+      Alert.alert('Sign In Required', 'Please sign in to your account before checking out.');
+      router.replace('/(tabs)/profile');
+    }
+  }, [user, router]);
 
   const [form, setForm] = useState<CheckoutForm>(EMPTY_FORM);
   const [errors, setErrors] = useState<FieldErrors>({});

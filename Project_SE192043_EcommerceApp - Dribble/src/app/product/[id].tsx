@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ProductCard } from '@/components/ProductCard';
+import { useAuth } from '@/contexts/AuthContext';
 import { useCart } from '@/contexts/CartContext';
 import { productDetailStyles as styles } from '@/styles/productDetail';
 import { THEME } from '@/styles/theme';
@@ -28,6 +29,7 @@ export default function ProductDetailScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { addItem, totalItems } = useCart();
+  const { user } = useAuth();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
@@ -52,8 +54,22 @@ export default function ProductDetailScreen() {
       .finally(() => setIsLoading(false));
   }, [id]);
 
+  const requireLogin = () => {
+    if (user) return true;
+    Alert.alert(
+      'Sign In Required',
+      'Please sign in to your account before adding items or purchasing.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Sign In', onPress: () => router.push('/(tabs)/profile') },
+      ],
+    );
+    return false;
+  };
+
   const handleAddToCart = () => {
     if (!product) return;
+    if (!requireLogin()) return;
     addItem(product, selectedSize, selectedColor);
     Alert.alert(
       'Added to Cart',
@@ -67,6 +83,7 @@ export default function ProductDetailScreen() {
 
   const handleBuyNow = () => {
     if (!product) return;
+    if (!requireLogin()) return;
     addItem(product, selectedSize, selectedColor);
     router.push('/checkout');
   };
